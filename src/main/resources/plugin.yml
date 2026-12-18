@@ -1,0 +1,14 @@
+name: RozdajKeyAll
+version: 1.0.0
+main: pl.firestar.rozdajkeyall.RozdajKeyAll
+api-version: '1.21'
+description: Rozdawanie kluczy wszystkim graczom z odliczaniem na bossbarze
+commands:
+  rozdajkeyall:
+    description: Rozdaje klucze wszystkim graczom po odliczeniu
+    usage: /rozdajkeyall <paczka|stop|status|reload> [czas]
+    aliases: [keyall]
+permissions:
+  rozdajkeyall.use:
+    description: Dostep do /rozdajkeyall
+    default: op

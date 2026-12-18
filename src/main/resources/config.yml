@@ -1,0 +1,77 @@
+# ==========================================================
+#  RozdajKeyAll - konfiguracja
+#  Uzycie: /rozdajkeyall <paczka> <czas>
+#  Przyklady: /rozdajkeyall maly 3m   |   /rozdajkeyall duzy 90s
+#             /rozdajkeyall ogromny 1h30m
+#  Inne: /rozdajkeyall stop | status | reload
+#  Czas: liczba + h / m (lub min) / s, albo same sekundy.
+# ==========================================================
+
+# Ilu graczy obslugiwac na tick przy wydawaniu kluczy (mniej = mniejszy lag)
+batch-size: 5
+
+# Ostrzezenia na czacie, gdy do konca zostaje tyle sekund
+warning-seconds: [60, 30, 10, 5, 4, 3, 2, 1]
+
+# Bossbar: {name} = nazwa paczki, {time} = pozostaly czas (np. 2:59)
+bossbar:
+  format: "&#FFD700&l✦ KEYALL &8» {name} &8(&f{time}&8)"
+  # BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
+  color: YELLOW
+  # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+  overlay: PROGRESS
+
+# Dzwieki (klucz minecraftowy, "" = wylaczony)
+sounds:
+  start: "entity.player.levelup"
+  warning: "block.note_block.pling"
+  end: "ui.toast.challenge_complete"
+
+# Paczki. W commands uzywaj %player% (bez ukosnika na poczatku, ale z nim tez dziala).
+packages:
+  maly:
+    name: "&a&lMAŁY"
+    commands:
+      - "getcase give %player% rzadka 12 epicka 12 anarchiczna 12 skarbow 8"
+  duzy:
+    name: "&6&lDUŻY"
+    commands:
+      - "getcase give %player% rzadka 16 anarchiczna 32 epicka 32 skarbow 16 eventowa 1"
+  ogromny:
+    name: "&c&lOGROMNY"
+    commands:
+      - "getcase give %player% rzadka 64 anarchiczna 64 epicka 64 skarbow 32 eventowa 2 kostiumow 1 zwierzakow 1"
+
+# Wiadomosci
+messages:
+  prefix: "&#FFD700&lKEYALL &8» "
+  no-permission: "&cNie masz uprawnień do tej komendy."
+  usage: "&eUżycie: &6/rozdajkeyall <paczka> <czas> &7(np. maly 3m) &8| &6stop &8| &6status &8| &6reload"
+  bad-time: "&cNieprawidłowy czas. Przykłady: &f30s&c, &f3m&c, &f1h30m&c."
+  unknown-package: "&cNie ma takiej paczki. Dostępne: &f{packages}&c."
+  already-running: "&cKeyall już trwa. Użyj &f/rozdajkeyall stop&c, aby go przerwać."
+  not-running: "&cTeraz nie trwa żaden keyall."
+  started: "&aUruchomiono keyall &8(&f{name}&8) &ana &f{time}&a."
+  stopped: "&aPrzerwano keyall. Nikt nie otrzymał kluczy."
+  reloaded: "&aPrzeładowano konfigurację."
+  status: "&eTrwa keyall &8(&f{name}&8)&e, do rozdania zostało &f{time}&e."
+  warning: "&eKeyall &8(&f{name}&8) &ewystartuje za &6{time}&e!"
+  received: "&aOtrzymałeś klucze z keyalla &8(&f{name}&8)&a!"
+  start-broadcast:
+    - ""
+    - "&8&m                                          "
+    - "&#FFD700&l  ✦ KEYALL ✦"
+    - ""
+    - "&7  Paczka: {name}"
+    - "&7  Klucze dla wszystkich za: &e{time}"
+    - "&7  Bądź online, aby je odebrać!"
+    - "&8&m                                          "
+    - ""
+  end-broadcast:
+    - ""
+    - "&8&m                                          "
+    - "&#FFD700&l  ✦ KEYALL ✦"
+    - ""
+    - "&7  Wszyscy gracze otrzymali klucze: {name}"
+    - "&8&m                                          "
+    - ""
