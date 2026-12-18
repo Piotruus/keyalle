@@ -1,0 +1,31 @@
+
+name: Build RozdajKeyAll
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Ustaw Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Buduj plugin
+        run: mvn -B clean package
+
+      - name: Zapisz plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: RozdajKeyAll
+          path: target/*.jar
